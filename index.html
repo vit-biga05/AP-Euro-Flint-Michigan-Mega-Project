@@ -1,0 +1,1126 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <meta name="theme-color" content="#eee8dc" />
+        <title>The Vitran Empire — AP Euro Project</title>
+        <style>
+            :root {
+                --paper: #eee8dc;
+                --paper-light: #f7f3eb;
+                --ink: #292820;
+                --muted: #6e685c;
+                --rule: #c9bda8;
+                --accent: #75463d;
+                --accent-soft: #e8ddd1;
+                --green: #435548;
+                --serif: Georgia, "Times New Roman", serif;
+                --sans:
+                    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+                    sans-serif;
+            }
+            * {
+                box-sizing: border-box;
+            }
+            html {
+                scroll-behavior: smooth;
+            }
+            body {
+                margin: 0;
+                color: var(--ink);
+                background: var(--paper);
+                font: 16px/1.6 var(--sans);
+            }
+            a {
+                color: inherit;
+                text-decoration: none;
+            }
+            button,
+            input {
+                font: inherit;
+            }
+            .site-header {
+                max-width: 1080px;
+                margin: 0 auto;
+                padding: 26px 30px 0;
+            }
+            .header-line {
+                display: flex;
+                justify-content: space-between;
+                gap: 16px;
+                padding-bottom: 12px;
+                border-bottom: 1px solid var(--rule);
+                color: var(--muted);
+                font-size: 12px;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+            }
+            .title-block {
+                padding: 38px 0 30px;
+                text-align: center;
+                border-bottom: 3px double var(--rule);
+            }
+            .project-label,
+            .section-kicker {
+                margin: 0;
+                color: var(--accent);
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 0.13em;
+                text-transform: uppercase;
+            }
+            h1,
+            h2,
+            h3 {
+                font-family: var(--serif);
+                font-weight: 400;
+            }
+            h1 {
+                margin: 8px 0 5px;
+                font-size: clamp(42px, 7vw, 68px);
+                line-height: 1.05;
+                letter-spacing: -0.035em;
+            }
+            .subtitle {
+                margin: 0;
+                color: var(--muted);
+                font-family: var(--serif);
+                font-size: clamp(17px, 2.5vw, 21px);
+            }
+            nav {
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 8px 28px;
+                padding: 14px 0;
+                border-bottom: 1px solid var(--rule);
+                color: var(--muted);
+                font-size: 13px;
+            }
+            nav a:hover {
+                color: var(--accent);
+                text-decoration: underline;
+                text-underline-offset: 4px;
+            }
+            main {
+                max-width: 1080px;
+                margin: 0 auto;
+                padding: 0 30px;
+            }
+            .intro {
+                max-width: 760px;
+                margin: 34px auto 28px;
+                text-align: center;
+            }
+            .intro p {
+                margin: 0;
+                color: #514d43;
+            }
+            .intro .small-note {
+                margin-top: 9px;
+                color: var(--muted);
+                font-size: 12px;
+                font-style: italic;
+            }
+            .toolbar {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 14px;
+                flex-wrap: wrap;
+                margin: 28px 0 34px;
+                padding: 12px 0;
+                border-top: 1px solid var(--rule);
+                border-bottom: 1px solid var(--rule);
+            }
+            .filters {
+                display: flex;
+                gap: 6px;
+                flex-wrap: wrap;
+            }
+            .filter {
+                padding: 6px 11px;
+                border: 1px solid transparent;
+                background: transparent;
+                color: var(--muted);
+                font-size: 12px;
+                cursor: pointer;
+            }
+            .filter:hover,
+            .filter.active {
+                border-color: var(--rule);
+                background: var(--paper-light);
+                color: var(--accent);
+            }
+            .search {
+                width: min(230px, 100%);
+                padding: 8px 11px;
+                border: 1px solid var(--rule);
+                outline: none;
+                background: var(--paper-light);
+                color: var(--ink);
+                font-size: 13px;
+            }
+            .search:focus {
+                border-color: var(--accent);
+            }
+            .section {
+                margin: 0 0 45px;
+                scroll-margin-top: 18px;
+            }
+            .section-heading {
+                margin-bottom: 17px;
+                padding-bottom: 12px;
+                border-bottom: 1px solid var(--rule);
+            }
+            .section-heading h2 {
+                margin: 3px 0 1px;
+                font-size: 34px;
+                line-height: 1.15;
+            }
+            .section-heading > p:last-child {
+                margin: 3px 0 0;
+                color: var(--muted);
+                font-size: 13px;
+            }
+            .cards {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+            .card {
+                display: flex;
+                min-height: 172px;
+                flex-direction: column;
+                padding: 17px 18px 14px;
+                border: 1px solid var(--rule);
+                background: var(--paper-light);
+                cursor: pointer;
+                transition:
+                    transform 0.16s ease,
+                    box-shadow 0.16s ease,
+                    border-color 0.16s ease;
+            }
+            .card:hover,
+            .card:focus-visible {
+                transform: translateY(-2px);
+                border-color: #a58d79;
+                box-shadow: 0 7px 18px #29282012;
+                outline: none;
+            }
+            .card-head {
+                display: flex;
+                justify-content: space-between;
+                gap: 12px;
+                margin-bottom: 8px;
+            }
+            .topic-label,
+            .card-no {
+                color: var(--muted);
+                font-size: 10px;
+                letter-spacing: 0.07em;
+                text-transform: uppercase;
+            }
+            .card h3 {
+                margin: 0 0 4px;
+                font-size: 23px;
+                line-height: 1.2;
+            }
+            .influence {
+                margin-bottom: 8px;
+                color: var(--green);
+                font-size: 12px;
+                font-weight: 650;
+            }
+            .card p {
+                margin: 0;
+                color: #5f594f;
+                font-size: 14px;
+                line-height: 1.5;
+            }
+            .card-bottom {
+                display: flex;
+                justify-content: space-between;
+                margin-top: auto;
+                padding-top: 12px;
+                color: var(--accent);
+                font-size: 11px;
+                font-weight: 650;
+            }
+            .gallery-trigger {
+                display: block;
+                margin: 14px auto 0;
+                padding: 7px 15px;
+                border: 1px solid var(--rule);
+                background: transparent;
+                color: var(--accent);
+                font-size: 12px;
+                cursor: pointer;
+            }
+            .gallery-trigger:hover {
+                background: var(--accent-soft);
+            }
+            .empty {
+                grid-column: 1/-1;
+                padding: 22px;
+                border: 1px dashed var(--rule);
+                color: var(--muted);
+                text-align: center;
+            }
+            .country-index {
+                margin: 8px 0 55px;
+                padding: 22px 0;
+                border-top: 3px double var(--rule);
+                border-bottom: 3px double var(--rule);
+            }
+            .country-index h2 {
+                margin: 0 0 12px;
+                text-align: center;
+                font-size: 27px;
+            }
+            .countries {
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 7px 20px;
+            }
+            .countries span {
+                color: var(--muted);
+                font-size: 13px;
+            }
+            footer {
+                border-top: 1px solid var(--rule);
+                padding: 18px 30px 26px;
+                color: var(--muted);
+                text-align: center;
+                font-size: 12px;
+            }
+            .modal-backdrop,
+            .picture-backdrop {
+                position: fixed;
+                inset: 0;
+                z-index: 10;
+                display: none;
+                place-items: center;
+                padding: 18px;
+                background: #211f1bc2;
+            }
+            .modal-backdrop.open,
+            .picture-backdrop.open {
+                display: grid;
+            }
+            .modal,
+            .picture-modal {
+                position: relative;
+                width: min(650px, 100%);
+                max-height: 88vh;
+                overflow: auto;
+                padding: 30px;
+                border: 1px solid var(--rule);
+                background: var(--paper-light);
+                box-shadow: 0 16px 55px #0003;
+            }
+            .modal-close {
+                position: absolute;
+                top: 10px;
+                right: 13px;
+                border: 0;
+                background: transparent;
+                color: var(--muted);
+                font-size: 27px;
+                cursor: pointer;
+            }
+            .modal-kicker {
+                color: var(--accent);
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+            }
+            .modal h2 {
+                margin: 8px 30px 3px 0;
+                font-size: 35px;
+                line-height: 1.15;
+            }
+            .country {
+                color: var(--green);
+                font-size: 14px;
+                font-weight: 600;
+            }
+            .summary {
+                margin: 20px 0 12px;
+                font-family: var(--serif);
+                font-size: 20px;
+                line-height: 1.4;
+            }
+            .body-copy {
+                color: #514d43;
+                line-height: 1.7;
+                white-space: pre-line;
+            }
+            .detail-label {
+                margin-top: 22px;
+                padding-top: 13px;
+                border-top: 1px solid var(--rule);
+                color: var(--accent);
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+            }
+            .detail-note {
+                margin-top: 5px;
+                color: var(--muted);
+                font-size: 13px;
+            }
+            .picture-modal {
+                width: min(760px, 100%);
+            }
+            .picture-modal h2 {
+                margin: 5px 30px 3px 0;
+                font-size: 32px;
+            }
+            .picture-kicker {
+                color: var(--accent);
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+            }
+            .picture-grid {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 14px;
+                margin-top: 20px;
+            }
+            .picture-frame {
+                margin: 0;
+                border: 1px solid var(--rule);
+                background: #f1ece2;
+            }
+            .picture-frame img {
+                display: block;
+                width: 100%;
+                height: 205px;
+                object-fit: cover;
+                background: #e8e0d2;
+            }
+            .picture-placeholder {
+                display: grid;
+                height: 205px;
+                place-items: center;
+                padding: 15px;
+                border-bottom: 1px solid var(--rule);
+                color: #8a8173;
+                text-align: center;
+                font-family: var(--serif);
+                font-size: 16px;
+            }
+            .picture-caption {
+                min-height: 48px;
+                padding: 10px 12px;
+                color: #5f594f;
+                font-size: 12px;
+            }
+            [hidden] {
+                display: none !important;
+            }
+            @media (max-width: 700px) {
+                .site-header {
+                    padding: 18px 18px 0;
+                }
+                main {
+                    padding: 0 18px;
+                }
+                .header-line span:last-child {
+                    text-align: right;
+                }
+                .title-block {
+                    padding: 29px 0 24px;
+                }
+                .toolbar {
+                    align-items: stretch;
+                }
+                .search {
+                    width: 100%;
+                }
+                .cards {
+                    grid-template-columns: 1fr;
+                }
+                .card {
+                    min-height: 0;
+                }
+                .modal,
+                .picture-modal {
+                    padding: 25px 20px;
+                }
+                footer {
+                    padding-left: 18px;
+                    padding-right: 18px;
+                }
+            }
+            @media (max-width: 480px) {
+                .picture-grid {
+                    grid-template-columns: 1fr;
+                }
+                .picture-frame img,
+                .picture-placeholder {
+                    height: 190px;
+                }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                html {
+                    scroll-behavior: auto;
+                }
+                *,
+                *::before,
+                *::after {
+                    transition-duration: 0.01ms !important;
+                    animation-duration: 0.01ms !important;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header class="site-header">
+            <div class="header-line">
+                <span>Vittal and Rihaan</span
+                ><span>AP Euro Flint Michigan Project</span>
+            </div>
+            <div class="title-block">
+                <p class="project-label">AP Euro Flint Michigan Project</p>
+                <h1>The Vitran Empire</h1>
+                <p class="subtitle">A nation shaped by European history</p>
+            </div>
+            <nav aria-label="Project sections">
+                <a href="#politics">Politics</a
+                ><a href="#innovation">Innovation</a
+                ><a href="#economy">Economy</a><a href="#culture">Culture</a
+                ><a href="#environment">Environment</a>
+            </nav>
+        </header>
+        <main>
+            <div class="intro">
+                <p>
+                    The Vitran Empire draws on historical examples from ten
+                    European countries to shape its government, innovation,
+                    economy, culture, and relationship with the environment.
+                    Each topic explains an idea the empire would adopt and how
+                    it could influence the nation.
+                </p>
+                <p class="small-note">
+                    Select any topic to read its full explanation. Use the
+                    picture buttons to add visual references.
+                </p>
+            </div>
+            <div class="toolbar">
+                <div class="filters" role="group" aria-label="Filter topics">
+                    <button class="filter active" data-filter="all">
+                        All topics
+                    </button>
+                    <button class="filter" data-filter="Politics">
+                        Politics
+                    </button>
+                    <button class="filter" data-filter="Innovation">
+                        Innovation
+                    </button>
+                    <button class="filter" data-filter="Economy">
+                        Economy
+                    </button>
+                    <button class="filter" data-filter="Culture">
+                        Culture
+                    </button>
+                    <button class="filter" data-filter="Environment">
+                        Environment
+                    </button>
+                </div>
+                <input
+                    class="search"
+                    id="search"
+                    type="search"
+                    placeholder="Search topics..."
+                    aria-label="Search topics"
+                />
+            </div>
+            <div id="sections"></div>
+            <section class="country-index">
+                <h2>Countries included</h2>
+                <div class="countries">
+                    <span>Russia</span><span>Prussia</span><span>France</span
+                    ><span>England</span><span>Austria</span
+                    ><span>Dutch Republic</span><span>Portugal</span
+                    ><span>Spain</span><span>Italy</span><span>Sweden</span>
+                </div>
+            </section>
+        </main>
+        <footer>
+            The Vitran Empire · AP Euro Flint Michigan Project
+        </footer>
+
+        <div
+            class="modal-backdrop"
+            id="backdrop"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modalTitle"
+        >
+            <div class="modal">
+                <button
+                    class="modal-close"
+                    id="close"
+                    aria-label="Close article"
+                >
+                    ×
+                </button>
+                <div class="modal-kicker" id="modalKicker">Section · Topic</div>
+                <h2 id="modalTitle">Topic title</h2>
+                <div class="country" id="modalCountry"></div>
+                <div class="summary" id="modalSummary"></div>
+                <div class="body-copy" id="modalDescription"></div>
+                <div class="detail-label" id="modalNoteLabel">
+                    Historical reference
+                </div>
+                <div class="detail-note" id="modalNote"></div>
+            </div>
+        </div>
+
+        <div
+            class="picture-backdrop"
+            id="pictureBackdrop"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="pictureTitle"
+        >
+            <div class="picture-modal">
+                <button
+                    class="modal-close"
+                    id="pictureClose"
+                    aria-label="Close pictures"
+                >
+                    ×
+                </button>
+                <div class="picture-kicker">Image gallery</div>
+                <h2 id="pictureTitle">Section pictures</h2>
+                <div class="picture-grid" id="pictureGrid"></div>
+            </div>
+        </div>
+
+        <script>
+            const topics = [
+                {
+                    section: "Politics",
+                    title: "Taxes",
+                    country: "France",
+                    ideas: "Centralized taxation · Tax collectors · Direct and indirect taxes",
+                    summary:
+                        "A centralized tax system with several forms of taxation and a more evenly distributed burden.",
+                    description:
+                        "France's tax system utilized third parties that would go and be tax collectors, allowing them to be non-government officials. This, along with a hefty fee, made it easier for tax collection to span a larger empire. Additionally, the different forms of taxes (indirect and direct) allowed for easy adjustment based on the desired budget and made it more predictable while also providing benefits to increased consumption. We would more evenly distribute the burden so that most of the taxes don't fall on the lowest social class.",
+                    note: "Compare and Contrast: While both France and the Dutch Republic relied heavily on taxes for funding their government operations, a lot of the Dutch's came from indirect taxes and their banking system, while France focused more on its extensive tax system and also heavily relied on direct taxes to fund things.",
+                },
+                {
+                    section: "Politics",
+                    title: "Military",
+                    country: "England",
+                    ideas: "Strong navy · Well-trained forces",
+                    summary:
+                        "A capable navy and more standardized military training.",
+                    description:
+                        "England's military was well trained and incredibly strong, beating the formidable Spanish Armada. Certain academies established, like the Royal Military College, showed a shift toward more formal and standardized military training, meaning that armies would be more uniform and might provide a better baseline for strategizing. Advanced shipbuilding tactics also greatly helped the English in their ability to defend against oncoming attackers, such as using copper plates to strengthen ship hulls.",
+                    note: "Historical influence: English naval strength and formal military training.",
+                },
+                {
+                    section: "Politics",
+                    title: "Government & Leadership",
+                    country: "England",
+                    ideas: "Constitutional monarchy · English Bill of Rights",
+                    summary:
+                        "A constitutional monarchy that limits royal power while preserving a role for the monarchy.",
+                    description:
+                        "England's Bill of Rights, along with its constitutional monarchy, created a blend of the old ways with newer, more inclusive methods, creating a stronger government with a smooth transition where the royal family had influence over decisions but people still had the ability to make decisions regarding the future of their nation. Additionally, the now-established rights created a safer system for what people could and could not do that was less subjective and was recognized by the king to limit his own power in prosecuting as well.",
+                    note: "Historical influence: Constitutional monarchy and the English Bill of Rights.",
+                },
+                {
+                    section: "Politics",
+                    title: "Legal & Court Systems",
+                    country: "England",
+                    ideas: "Common law system · Star Chambers",
+                    summary:
+                        "A common-law system supplemented by a special court for cases involving powerful people.",
+                    description:
+                        "The usage of Star Chambers was a way for the upper class to be treated equally under the law, to create a fairer system for everyone dealing with high-class cases that normal courts might be afraid to touch or may get paid off in. This, supplemented with the common-law system, allowed for fairer trials with juries, non-Crown-appointed judges, and flexibility for fairness.",
+                    note: "Historical influence: English common law and Star Chamber courts.",
+                },
+                {
+                    section: "Politics",
+                    title: "Nations & Nationalism",
+                    country: "France",
+                    ideas: "Loyalty to the collective · National unity",
+                    summary:
+                        "A shared national identity grounded in natural rights and popular sovereignty.",
+                    description:
+                        "France is a strong society when it comes to people's wants and belief in natural rights, as exemplified by their overthrowing of the king and the French Revolution. Their Declaration of the Rights of Man expressed their own belief in their natural rights and that they were to rule the country, not just the king.",
+                    note: "Cause and Effect: The increasing spread of Enlightenment ideas convinced the French that something needed to be done, inciting the Revolution fueled by French nationalism and showing what one's commitment to their country can do.",
+                },
+                {
+                    section: "Innovation",
+                    title: "Inventions",
+                    country: "Dutch Republic",
+                    ideas: "Telescope · Microscope",
+                    summary:
+                        "Optical instruments that expanded observation of both distant and tiny things.",
+                    description:
+                        "The Dutch Republic invented the telescope and microscope, allowing them to pioneer both the big and small. Their inventions marked milestones in science as more precise devices allowed for more discoveries and evidence to be used.",
+                    note: "Historical influence: Early telescope and microscope development in the Dutch Republic.",
+                },
+                {
+                    section: "Innovation",
+                    title: "Science",
+                    country: "England",
+                    ideas: "Isaac Newton · Laws of motion · Calculus",
+                    summary:
+                        "Scientific work that established ideas with lasting influence on mathematics and physics.",
+                    description:
+                        "Isaac Newton, the discoverer of the laws of motion and the inventor of calculus, is a strong part of the science practiced in England. The many advancements that came from his work decades and centuries later show how monumental his contributions to science were.",
+                    note: "Historical influence: Isaac Newton's scientific and mathematical work.",
+                },
+                {
+                    section: "Innovation",
+                    title: "Weapons",
+                    country: "Sweden",
+                    ideas: "Firearms · Long-range weapons",
+                    summary:
+                        "The adoption of firearms alongside traditional weapons as part of military change.",
+                    description:
+                        "Sweden transitioned quickly into the now-standard long-range weapon options, using firearms to deal with enemies and pairing them with swords for horsemen, creating a formidable army capable of taking on many others. The proposal also draws on military camps from England to gain an advantage in the numbers and quality of soldiers through the resources available to the empire. These innovations allowed Sweden to get a strong start early and would keep the empire ahead of the rest of Europe for a decent chunk of time.",
+                    note: "Historical influence: Swedish military adoption of firearms and combined forces.",
+                },
+                {
+                    section: "Innovation",
+                    title: "Medicines",
+                    country: "England",
+                    ideas: "Inoculation · Smallpox prevention",
+                    summary:
+                        "Inoculation as an early method for reducing the impact of smallpox.",
+                    description:
+                        "Lady Mary Wortley's use of inoculation for smallpox allowed for drastically reduced death rates from those diseases, helping keep the population safe while also introducing a method for dealing with diseases that may afflict the population. The method of inoculation in England allowed for many to be saved, increasing the working population but also improving their ability to do work with reduced sickness and ailment, meaning that they would be stronger to work.",
+                    note: "Historical influence: Lady Mary Wortley Montagu and the introduction of smallpox inoculation in England.",
+                },
+                {
+                    section: "Innovation",
+                    title: "Astronomy",
+                    country: "Italy",
+                    ideas: "Galileo · Improved telescope · Heliocentric theory",
+                    summary:
+                        "Improved observation tools that helped advance the debate over the structure of the solar system.",
+                    description:
+                        "Galileo, an Italian astronomer, made a big discovery when he improved on the telescope, creating a precise device capable of seeing and measuring outside of Earth. This helped him to prove Copernicus correct and led to the confirmation of the Heliocentric Theory, marking a cornerstone in human learning and discovery.",
+                    note: "Historical influence: Galileo's telescopic observations and support for heliocentrism.",
+                },
+                {
+                    section: "Economy",
+                    title: "Labor System",
+                    country: "Spain",
+                    ideas: "Encomienda · Regional oversight · New Laws of 1542",
+                    summary:
+                        "A labor system redesigned with stronger checks to prevent exploitation.",
+                    description:
+                        "The Spanish used the Encomienda System, which often equated to slavery although that was not the intention initially outlined in the charters. The idea was that in exchange for labor, the natives would be educated on religion and given protection. Many took advantage of this situation, so instead we would create checks in each region similar to the New Laws of 1542 and take inspiration from how the French dealt with tax collection in order for the natives to get a fair deal and to ensure that the government wasn't misinterpreted, also leaving the possibility of future alliances.",
+                    note: "Historical influence: Spanish encomienda and the New Laws of 1542.",
+                },
+                {
+                    section: "Economy",
+                    title: "Banking and Currency",
+                    country: "Dutch Republic",
+                    ideas: "Dutch bank (Wisselbank) · Standardized money · Ledgers",
+                    summary:
+                        "Reliable banking and record keeping to support international transactions.",
+                    description:
+                        "The Dutch Republic utilized its bank (Wisselbank) and ledgers to seamlessly do international transactions, allowing for greater traffic and trade to come through there, presenting an exciting opportunity for our own empire. Additionally, its usage of a standardized bank note and clean record keeping kept transactions safe and reduced fraud, creating a harder-to-cheat system while making everything much faster, creating more actual trade and growth.",
+                    note: "Historical influence: The Amsterdam Wisselbank and Dutch financial record keeping.",
+                },
+                {
+                    section: "Economy",
+                    title: "Trade & Commerce",
+                    country: "Portugal",
+                    ideas: "Maritime exploration · African coastal trading posts · Asian trade",
+                    summary:
+                        "A broad maritime network connecting the empire to resources and markets.",
+                    description:
+                        "The Portuguese established huge trading routes around the coast of Africa with posts, allowing for constant trade and contact with the empires down there to gain labor and resources from those regions. They also made their way to Asia, allowing the Portuguese to bypass the Silk Road and gain access to Asian riches like spices and silks, meaning that our empire would have a larger number of resources that could be manufactured into final products, stimulating trade.",
+                    note: "Historical influence: Portuguese maritime exploration and trading-post networks.",
+                },
+                {
+                    section: "Economy",
+                    title: "Capitalism",
+                    country: "Dutch Republic",
+                    ideas: "Banks · Ledgers · Free market · Trade",
+                    summary:
+                        "A trade-centered economy with a largely free market and dependable financial records.",
+                    description:
+                        "We would use capitalism, leaning toward a much more free market to allow it to regulate itself largely and also creating a fairer system for the poor that would be harder for nobles and the rich to manipulate than the previous systems that put them directly in charge. Additionally, it would rely a lot on trade. Although there would be industry, this kingdom would also be a center for trade and commerce while having its own trade routes to maximize the flow of money through our sovereign empire.",
+                    note: "Historical influence: Dutch banking, commercial capitalism, and financial record keeping.",
+                },
+                {
+                    section: "Economy",
+                    title: "Industry",
+                    country: "England",
+                    ideas: "Steam power · Textile mills",
+                    summary:
+                        "Mechanized textile production and steam power to expand manufacturing.",
+                    description:
+                        "We would use a lot of the industrial innovations that came out of England, such as textile mills, which would let us utilize our Asian resources to create fine clothing displaying the wealth of the nation but also for trading, creating more income. We would also use steam power, allowing for more automated processes to supplement the largely protoindustrial nature of the industry.",
+                    note: "Historical influence: English textile mills and steam-powered industrial production.",
+                },
+                {
+                    section: "Culture",
+                    title: "Architecture",
+                    country: "Austria",
+                    ideas: "Baroque style · Monumental palaces · Symmetry and geometry",
+                    summary:
+                        "Monumental architecture that communicates authority and creates impressive public spaces.",
+                    description:
+                        "Austrian architecture created monumental buildings like palaces, lavishly decorated and intricately designed, that communicated the power of the government, helping legitimize authority while also creating a much prettier society. Their usage of symmetry and geometry mimicked the Renaissance style of art, and it would put on display the ability of our super nation.",
+                    note: "Change and Continuity: Austria adopted the Baroque style, and the buildings that came from it inspired religious institutions to use it as an indicator of grandeur and authority, leading to its continued usage for the building of religious institutions.",
+                },
+                {
+                    section: "Culture",
+                    title: "Language",
+                    country: "France / England",
+                    ideas: "French for government and local communication · English for international trade",
+                    summary:
+                        "French as the shared national language, with English taught for international business.",
+                    description:
+                        "France's usage of French as a national language created a greater ability to communicate between regions, helping to expedite trade and creating a community within the country. Simultaneously, English's usage outside of England was steadily growing and it rose in popularity, becoming a useful language to have internationally. As a nation, the language would be French, but English would be taught as a second language and be commonly used in the world of international business.",
+                    note: "Historical influence: French as a language of state administration and the growing international use of English.",
+                },
+                {
+                    section: "Culture",
+                    title: "Art",
+                    country: "Italy",
+                    ideas: "Renaissance artwork · Publicly supported artists",
+                    summary:
+                        "Renaissance-inspired art supported by both private commissions and public funding.",
+                    description:
+                        "Italy was the birthplace of the Renaissance, creating an artistic and emotional movement away from focusing solely on religion and leading to many great works of art being painted, plenty of which are still revered to this day. The ideas from this time also helped to inspire the nation, so some public tax money would be invested in these artists so that not all would be focused on privately commissioned art but they could also be used for public government needs, such as creating art for government buildings or portraits for officials.",
+                    note: "Historical influence: Italian Renaissance art and patronage.",
+                },
+                {
+                    section: "Culture",
+                    title: "Education",
+                    country: "Prussia",
+                    ideas: "Mandatory elementary learning · History · Religious awareness",
+                    summary:
+                        "Compulsory elementary education to establish a stronger educational baseline.",
+                    description:
+                        "Using tax money for compulsory elementary learning from Prussia would allow for a better baseline education, meaning that our nation could have better jobs but also more productive members, leading to more advanced breakthroughs and greater output. By also using modern ideas like teaching about history and different religions, a greater form of awareness can be created, allowing for a greater sense of nationalism induced by genuine feelings for the nation rather than a duty to one's religion.",
+                    note: "Historical influence: Prussian compulsory elementary education.",
+                },
+                {
+                    section: "Culture",
+                    title: "Religions, Beliefs, and Ideologies",
+                    country: "Dutch Republic / England",
+                    ideas: "Religious tolerance · Enlightenment ideals · Natural rights",
+                    summary:
+                        "Religious choice and Enlightenment-rooted rights as foundations for inclusion.",
+                    description:
+                        "Creating a religiously tolerant setup allows for other nations to join our empire with ease because a guarantee of Enlightenment-rooted rights and religious choice creates an incentive to break away from the monarchical ways of the past toward the future's more equal variant. Rights like that of life, liberty, and property would be respected, and education would include items on many aspects of culture, creating a better-educated population.",
+                    note: "Historical influence: Religious tolerance in the Dutch Republic and England, alongside Enlightenment ideals.",
+                },
+                {
+                    section: "Environment",
+                    title: "Natural Resources",
+                    country: "Russia",
+                    ideas: "Forests · Timber · Metals · Land",
+                    summary:
+                        "Large supplies of timber, metals, and land to support construction and industry.",
+                    description:
+                        "Russia's vast network of forests provides a great place for gathering timber for the industry's needs but also forms great places to situate common areas and parks for public health purposes. Their wood would be helpful in building stronger ships, helping reinforce the navy, and also creating more buildings for an intake of people. They also had great access to metals, meaning that on top of the Asian riches that were coming in, we would have access to raw building material, leading to more creation and technological breakthroughs.",
+                    note: "Historical influence: Russia's extensive land, forests, and mineral resources.",
+                },
+                {
+                    section: "Environment",
+                    title: "Settlement Patterns",
+                    country: "Dutch Republic",
+                    ideas: "Populated commercial cities · Urban growth · Industry",
+                    summary:
+                        "Growing commercial cities to concentrate trade, employment, and production.",
+                    description:
+                        "An influx of citizens to cities allowed for more trade to be performed but also meant that there was an increase in higher-paying jobs and a reduction in farming jobs. So although the flow of people into cities would need to be regulated, the overall need for industry as we move past the 1800s would be helpful and would allow our nation coming out of the 1800s to remain strong as a trading and production country able to maximize output.",
+                    note: "Historical influence: Dutch commercial cities and dense urban settlement.",
+                },
+            ];
+
+            const sectionInfo = {
+                Politics: "Government, laws, leadership, and national identity",
+                Innovation:
+                    "Scientific discoveries, inventions, and practical advancements",
+                Economy: "Labor, finance, trade, capitalism, and industry",
+                Culture: "Architecture, language, art, education, and beliefs",
+                Environment: "Resources, settlement, and the use of land",
+            };
+            const sectionOrder = [
+                "Politics",
+                "Innovation",
+                "Economy",
+                "Culture",
+                "Environment",
+            ];
+            const container = document.getElementById("sections");
+            sectionOrder.forEach((section, index) => {
+                const items = topics.filter((t) => t.section === section);
+                const sectionEl = document.createElement("section");
+                sectionEl.className = "section";
+                sectionEl.id = section.toLowerCase();
+                sectionEl.innerHTML = `<div class="section-heading"><p class="section-kicker">${String(index + 1).padStart(2, "0")} / 05</p><h2>${section}</h2><p>${sectionInfo[section]}</p></div><div class="cards"></div><button class="gallery-trigger" type="button" data-gallery="${section.toLowerCase()}">View pictures</button>`;
+                const cardsEl = sectionEl.querySelector(".cards");
+                items.forEach((t, i) => {
+                    const card = document.createElement("article");
+                    card.className = "card";
+                    card.dataset.category = t.section;
+                    card.dataset.country = t.country;
+                    card.dataset.title = t.title;
+                    card.dataset.ideas = t.ideas;
+                    card.dataset.summary = t.summary;
+                    card.dataset.description = t.description;
+                    card.dataset.note = t.note;
+                    card.dataset.number = String(
+                        topics.indexOf(t) + 1,
+                    ).padStart(2, "0");
+                    card.innerHTML = `<div class="card-head"><span class="topic-label">${t.section} · ${String(topics.indexOf(t) + 1).padStart(2, "0")}</span><span class="card-no">${topics.indexOf(t) + 1} / 22</span></div><h3>${t.title}</h3><div class="influence">${t.country} — ${t.ideas}</div><p>${t.summary}</p><div class="card-bottom"><span>Read article</span><span>❧</span></div>`;
+                    cardsEl.append(card);
+                });
+                container.append(sectionEl);
+            });
+
+            const cards = [...document.querySelectorAll(".card")];
+            const filterButtons = [...document.querySelectorAll(".filter")];
+            const search = document.getElementById("search");
+            let current = "all";
+            function filterCards() {
+                const query = search.value.trim().toLowerCase();
+                let visible = 0;
+                document.querySelectorAll(".section").forEach((section) => {
+                    let sectionVisible = 0;
+                    section.querySelectorAll(".card").forEach((card) => {
+                        const matchesSection =
+                            current === "all" ||
+                            card.dataset.category === current;
+                        const haystack = [
+                            card.dataset.title,
+                            card.dataset.country,
+                            card.dataset.ideas,
+                            card.dataset.description,
+                        ]
+                            .join(" ")
+                            .toLowerCase();
+                        const show = matchesSection && haystack.includes(query);
+                        card.hidden = !show;
+                        if (show) {
+                            sectionVisible++;
+                            visible++;
+                        }
+                    });
+                    section.hidden = sectionVisible === 0;
+                });
+                document
+                    .querySelectorAll(".empty")
+                    .forEach((node) => node.remove());
+                if (visible === 0) {
+                    const empty = document.createElement("p");
+                    empty.className = "empty";
+                    empty.textContent = "No topics match that search.";
+                    document.querySelector(".toolbar").after(empty);
+                }
+            }
+            filterButtons.forEach((button) =>
+                button.addEventListener("click", () => {
+                    filterButtons.forEach((item) =>
+                        item.classList.remove("active"),
+                    );
+                    button.classList.add("active");
+                    current = button.dataset.filter;
+                    filterCards();
+                }),
+            );
+            search.addEventListener("input", filterCards);
+
+            const backdrop = document.getElementById("backdrop");
+            function openArticle(card) {
+                document.getElementById("modalKicker").textContent =
+                    card.dataset.category + " · Topic " + card.dataset.number;
+                document.getElementById("modalTitle").textContent =
+                    card.dataset.title;
+                document.getElementById("modalCountry").textContent =
+                    "Historical influence: " + card.dataset.country;
+                document.getElementById("modalSummary").textContent =
+                    card.dataset.summary;
+                document.getElementById("modalDescription").textContent =
+                    card.dataset.description;
+                document.getElementById("modalNote").textContent =
+                    card.dataset.note;
+                document.getElementById("modalNoteLabel").textContent =
+                    card.dataset.note.startsWith("Compare and Contrast:") ||
+                    card.dataset.note.startsWith("Cause and Effect:") ||
+                    card.dataset.note.startsWith("Change and Continuity:")
+                        ? "Historical connection"
+                        : "Historical reference";
+                backdrop.classList.add("open");
+                document.body.style.overflow = "hidden";
+                document.getElementById("close").focus();
+            }
+            function closeArticle() {
+                backdrop.classList.remove("open");
+                document.body.style.overflow = "";
+            }
+            cards.forEach((card) => {
+                card.tabIndex = 0;
+                card.setAttribute("role", "button");
+                card.setAttribute(
+                    "aria-label",
+                    "Read about " + card.dataset.title,
+                );
+                card.addEventListener("click", () => openArticle(card));
+                card.addEventListener("keydown", (event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        openArticle(card);
+                    }
+                });
+            });
+            document
+                .getElementById("close")
+                .addEventListener("click", closeArticle);
+            backdrop.addEventListener("click", (event) => {
+                if (event.target === backdrop) closeArticle();
+            });
+
+            const galleryImages = {
+                politics: [
+                    {
+                        url: "https://s2.qwant.com/thumbr/474x355/e/c/bb103143896eeb7ac01948234c43852feee110ed6014c6d6a4fa34d207c287/OIP.uHkYoImzLQblA1GHqDa-1AHaFj.jpg?u=https%3A%2F%2Ftse.mm.bing.net%2Fth%2Fid%2FOIP.uHkYoImzLQblA1GHqDa-1AHaFj%3Fpid%3DApi&q=0&b=1&p=0&a=0",
+                        caption: "Image of the French Estate system heirarchy",
+                    },
+                    {
+                        url: "https://s2.qwant.com/thumbr/474x345/4/0/9a0477157e5afa40f7d2b47b862819b0333c687974f5a3e15e4dd45febaf51/OIP.beSGN6m3x1bKVBJFuGvoEgHaFZ.jpg?u=https%3A%2F%2Ftse.mm.bing.net%2Fth%2Fid%2FOIP.beSGN6m3x1bKVBJFuGvoEgHaFZ%3Fpid%3DApi&q=0&b=1&p=0&a=0",
+                        caption:
+                            "Image of an English Star Chamber",
+                    },
+                ],
+                innovation: [
+                    {
+                        url: "https://s2.qwant.com/thumbr/474x316/f/d/9091b58d7418098662f39791c0b13894ce297c8aad31e78aad384efcf04ca9/OIP.CyAz43D6qRHs6xoLCkVfygHaE8.jpg?u=https%3A%2F%2Ftse.mm.bing.net%2Fth%2Fid%2FOIP.CyAz43D6qRHs6xoLCkVfygHaE8%3Fpid%3DApi&q=0&b=1&p=0&a=0",
+                        caption:
+                            "Image of a doctor preforming an innoculation",
+                    },
+                    {
+                        url: "https://s2.qwant.com/thumbr/474x552/d/7/7a2106ef4eabc73489c6e7e593a9cfb745b1ffac5884611848fcac9973e36c/OIP.dy9HmTFphCyEnOQQ5g-a2wHaIo.jpg?u=https%3A%2F%2Ftse.mm.bing.net%2Fth%2Fid%2FOIP.dy9HmTFphCyEnOQQ5g-a2wHaIo%3Fpid%3DApi&q=0&b=1&p=0&a=0",
+                        caption:
+                            "Image of Glileio's telescope",
+                    },
+                ],
+                economy: [
+                    {
+                        url: "https://s1.qwant.com/thumbr/474x390/9/8/d46fea22dbaa9334f83d10c40db64dc124d782da190a4b603be4ca0e4f6e75/OIP.1YOrtF92GubU2-bNJ8OVzQHaGG.jpg?u=https%3A%2F%2Ftse.mm.bing.net%2Fth%2Fid%2FOIP.1YOrtF92GubU2-bNJ8OVzQHaGG%3Fpid%3DApi&q=0&b=1&p=0&a=0",
+                        caption: "Image of the Wisselbank in Amsterdam",
+                    },
+                    {
+                        url: "https://s1.qwant.com/thumbr/440x220/8/e/58c7332448ae5d23bd3ff396f976401358eabc897194c141c344c55560bacb/OIP.72J63nUkgIAnBYUvFdRqwgAAAA.jpg?u=https%3A%2F%2Ftse.mm.bing.net%2Fth%2Fid%2FOIP.72J63nUkgIAnBYUvFdRqwgAAAA%3Fpid%3DApi&q=0&b=1&p=0&a=0",
+                        caption: "Image of Dutch guilder coins",
+                    },
+                ],
+                culture: [
+                    {
+                        url: "https://s2.qwant.com/thumbr/474x327/7/3/ebe60606f02b2461e3f8c160fc3754b72242beec47464f6d63b918d9309279/OIP.L7hxoLIUXzLuz1I9mdv2sQHaFH.jpg?u=https%3A%2F%2Ftse.mm.bing.net%2Fth%2Fid%2FOIP.L7hxoLIUXzLuz1I9mdv2sQHaFH%3Fpid%3DApi&q=0&b=1&p=0&a=0",
+                        caption: "Image of a painting in baroque style",
+                    },
+                    {
+                        url: "https://s2.qwant.com/thumbr/474x421/7/b/b9a9fd78da915623158302334a1aade3307938e4374f0d8f2efdcf1d2194d7/OIP.5VB0VAmJhRnXaJCucskx4AHaGl.jpg?u=https%3A%2F%2Ftse.mm.bing.net%2Fth%2Fid%2FOIP.5VB0VAmJhRnXaJCucskx4AHaGl%3Fpid%3DApi&q=0&b=1&p=0&a=0",
+                        caption: "Image of a Prussian classroom in the 1800s",
+                    },
+                ],
+                environment: [
+                    {
+                        url: "https://s2.qwant.com/thumbr/474x440/6/2/e932edff360797cf3fe7403ff175a1ce256d02259abf573f14980f3ebca0cd/OIP.I8YHXznd_M2-T0WNJIREuQHaG4.jpg?u=https%3A%2F%2Ftse.mm.bing.net%2Fth%2Fid%2FOIP.I8YHXznd_M2-T0WNJIREuQHaG4%3Fpid%3DApi&q=0&b=1&p=0&a=0",
+                        caption:
+                            "Image of timber being harvested in Russia in the 1700s",
+                    },
+                    {
+                        url: "https://s2.qwant.com/thumbr/474x395/d/b/10943023f714f9091286d5186bef6fc34edf23fc48b16423ac5329f21d6115/OIP.KzfA5-hvCsj3ZK3g63mpSAHaGL.jpg?u=https%3A%2F%2Ftse.mm.bing.net%2Fth%2Fid%2FOIP.KzfA5-hvCsj3ZK3g63mpSAHaGL%3Fpid%3DApi&q=0&b=1&p=0&a=0",
+                        caption:
+                            "Image of the seven united Dutch provinces 1700s",
+                    },
+                ],
+            };
+            const pictureBackdrop = document.getElementById("pictureBackdrop");
+            function openPictureGallery(section) {
+                const title =
+                    section.charAt(0).toUpperCase() + section.slice(1);
+                document.getElementById("pictureTitle").textContent =
+                    title + " pictures";
+                const grid = document.getElementById("pictureGrid");
+                grid.replaceChildren();
+                galleryImages[section].forEach((item, index) => {
+                    const figure = document.createElement("figure");
+                    figure.className = "picture-frame";
+                    if (item.url.trim()) {
+                        const img = document.createElement("img");
+                        img.src = item.url;
+                        img.alt =
+                            item.caption || title + " image " + (index + 1);
+                        img.onerror = () => {
+                            img.remove();
+                            const placeholder = document.createElement("div");
+                            placeholder.className = "picture-placeholder";
+                            placeholder.textContent =
+                                "Image could not be loaded. Check the image URL.";
+                            figure.prepend(placeholder);
+                        };
+                        figure.append(img);
+                    } else {
+                        const placeholder = document.createElement("div");
+                        placeholder.className = "picture-placeholder";
+                        placeholder.textContent =
+                            "Image " +
+                            (index + 1) +
+                            " · Add an image URL in galleryImages";
+                        figure.append(placeholder);
+                    }
+                    const caption = document.createElement("figcaption");
+                    caption.className = "picture-caption";
+                    caption.textContent =
+                        item.caption || "Add a caption in galleryImages.";
+                    figure.append(caption);
+                    grid.append(figure);
+                });
+                pictureBackdrop.classList.add("open");
+                document.body.style.overflow = "hidden";
+                document.getElementById("pictureClose").focus();
+            }
+            function closePictureGallery() {
+                pictureBackdrop.classList.remove("open");
+                document.body.style.overflow = "";
+            }
+            document
+                .querySelectorAll(".gallery-trigger")
+                .forEach((button) =>
+                    button.addEventListener("click", () =>
+                        openPictureGallery(button.dataset.gallery),
+                    ),
+                );
+            document
+                .getElementById("pictureClose")
+                .addEventListener("click", closePictureGallery);
+            pictureBackdrop.addEventListener("click", (event) => {
+                if (event.target === pictureBackdrop) closePictureGallery();
+            });
+            document.addEventListener("keydown", (event) => {
+                if (event.key === "Escape") {
+                    closeArticle();
+                    closePictureGallery();
+                }
+            });
+        </script>
+    </body>
+</html>
